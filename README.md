@@ -1,23 +1,34 @@
-# NormaHub Homebrew Tap
+# Homebrew Tap for Norma
 
-Official Homebrew formulae for NormaHub developer & security tools.
+Install CLI packages released under [`github.com/normahub`](https://github.com/normahub) with Homebrew on macOS and Linux.
 
-## Install `mcpsheriff`
+## Available Packages
+
+| Package | Formula | What it does |
+| --- | --- | --- |
+| [`mcpsheriff`](https://github.com/normahub/mcpsheriff) | [`Formula/mcpsheriff.rb`](Formula/mcpsheriff.rb) | Audits MCP servers, IDE configs, skills, hooks, and OAuth 2.1 metadata offline (`v2.0.5`). |
+
+## Install
 
 ```bash
-brew tap normahubcc/tap
+brew install normahub/tap/mcpsheriff
+```
+
+Or add the tap first and install normally:
+
+```bash
+brew tap normahub/tap
 brew install mcpsheriff
 ```
 
-Or in one command:
+The formula verifies download SHA-256 hashes against release artifacts published on GitHub. Prebuilt binaries cover Apple Silicon (`macos-arm64`), Linux `x86_64`, and Linux `arm64`, while Intel macOS builds cleanly inside a `python@3.12` virtualenv.
+
+## Check & Upgrade
 
 ```bash
-brew install normahubcc/tap/mcpsheriff
-```
-
-Verify installation:
-
-```bash
+brew upgrade mcpsheriff
+brew test mcpsheriff
 mcpsheriff version
-mcpsheriff scan --compliance owasp-mcp
 ```
+
+MIT License. See [LICENSE](LICENSE).
